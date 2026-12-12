@@ -3,7 +3,7 @@ package rangoja.dominio;
 public class Entregador {
 
     private final long codigo;
-    private final String nome;
+    private String nome;
 
     public Entregador(long codigo, String nome) {
         if (codigo <= 0) {
@@ -25,7 +25,7 @@ public class Entregador {
     // ===== setters =====
 
     public void setNome(String nome) {
-        nome = nome;  //verificar depois, tirei o this para tirar o erro de "nome" não ser usado
+        this.nome = nome;  
     }
 
     @Override
