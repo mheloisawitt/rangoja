@@ -9,7 +9,7 @@ Núcleo de uma plataforma de pedidos e delivery para restaurantes do Alto Vale d
 | Nome                               | Responsabilidades na E1 |
 |------------------------------------|---|
 | Maria Heloisa Witt                 | Modelo de domínio, `Pedido`, Singleton (RF01, RF02, RF03), README e diagrama geral |
-| Marlon Waltrich Martins dos Santos | Factory Method e Abstract Factory (RF04, RF05) |
+| Marlon Waltrich M. dos Santos | Factory Method e Abstract Factory (RF04, RF05) |
 
 ## Como compilar e executar
 

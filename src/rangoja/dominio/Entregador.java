@@ -25,7 +25,7 @@ public class Entregador {
     // ===== setters =====
 
     public void setNome(String nome) {
-        this.nome = nome;
+        nome = nome;  //verificar depois, tirei o this para tirar o erro de "nome" não ser usado
     }
 
     @Override
