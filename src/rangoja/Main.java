@@ -1,7 +1,13 @@
 package rangoja;
 
 import java.math.BigDecimal;
-
+import java.util.List;
+import rangoja.canal.CanalAplicativo;
+import rangoja.canal.CanalBalcao;
+import rangoja.canal.CanalTelefone;
+import rangoja.canal.CanalVenda;
+import rangoja.dominio.Cliente;
+import rangoja.pedido.Pedido;
 import rangoja.config.ConfiguracaoPlataforma;
 import rangoja.config.GeradorIdPedido;
 import rangoja.dominio.CatalogoRestaurantes;
@@ -82,10 +88,28 @@ public class Main {
     }
 
     private static void demoRF04(CatalogoRestaurantes catalogo, GeradorIdPedido gerador,
-                                 CalculadoraValores calculadora) {
-        System.out.println("\n=== RF04: Factory Method por canal ===");
-    }
+                             CalculadoraValores calculadora) {
+    System.out.println("\n=== RF04: Factory Method por canal ===");
 
+    Cliente ana = new Cliente("Ana Souza", "47 99999-0000", "Rua das Flores, 100");
+    Restaurante lanchonete = catalogo.buscarPorNome("Lanchonete do Vale").orElseThrow(); // NOVO
+    ItemCardapio xBurguer = lanchonete.buscarItem("X-Burguer").orElseThrow();            // NOVO
+
+    // lista de criadores: nenhum if escolhendo o canal
+    List<CanalVenda> canais = List.of(
+            new CanalAplicativo(gerador),
+            new CanalBalcao(gerador),
+            new CanalTelefone(gerador));
+
+    for (CanalVenda canal : canais) {
+        Pedido pedido = canal.abrirPedido(ana, lanchonete);
+        pedido.adicionarItem(xBurguer, 2);
+        System.out.println(pedido
+                + " | entrega: " + (pedido.temEntrega() ? "sim" : "não")  // só formata texto, não escolhe canal
+                + " | taxa do canal R$ " + pedido.taxaDoCanal()
+                + " | total R$ " + calculadora.total(pedido));
+    }
+}
     private static void demoRF05(CatalogoRestaurantes catalogo, GeradorIdPedido gerador,
                                  CalculadoraValores calculadora) {
         System.out.println("\n=== RF05: Abstract Factory de pagamento ===");
